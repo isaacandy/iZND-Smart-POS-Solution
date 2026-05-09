@@ -23,7 +23,7 @@ The iZND Smart POS Solution is a web-based application designed to streamline re
 This project is built with the following technologies:
 
 - **Frontend**: *(e.g., React, Vue, Angular, SvelteKit, etc.)*
-- **Documentation/Site**: [VitePress](https://vitepress.dev/)
+- **Frontend**: [React](https://react.dev/) with [Vite](https://vitejs.dev/)
   - **Backend**: [Firebase](https://firebase.google.com/)
   - **Authentication**: Firebase Authentication for user sign-up and login.
   - **Database**: Firestore for a flexible, scalable NoSQL database.
@@ -108,8 +108,8 @@ This project is configured for easy deployment to **Cloudflare Pages**.
 1. Push your code to a GitHub or GitLab repository.
 2. In the Cloudflare dashboard, create a new Pages project and connect it to your repository.
 3. Use the following build settings:
-    - **Framework preset**: `VitePress`
-    - **Build command**: `npx vitepress build` (or `npm run build` if you add it to `package.json`)
-    - **Build output directory**: `.vitepress/dist`
+    - **Framework preset**: `Vite`
+    - **Build command**: `npm run build`
+    - **Build output directory**: `dist`
 4. Configure the environment variables in the Cloudflare Pages project settings (under **Settings -> Environment variables**). Add the same Firebase keys you used in your `.env.local` file, but without the `VITE_` prefix.
 5. Deploy! Cloudflare will automatically build and deploy your site.
