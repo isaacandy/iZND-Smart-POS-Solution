@@ -80,13 +80,17 @@ The application connects to Firebase using a configuration file. For security an
 Create a `.env.local` file in the project root and populate it with the keys from your Firebase project settings.
 
 ```
-VITE_FIREBASE_API_KEY=AIza...
-VITE_FIREBASE_AUTH_DOMAIN=ai-studio-applet-webapp-981db.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=ai-studio-applet-webapp-981db
-VITE_FIREBASE_STORAGE_BUCKET=ai-studio-applet-webapp-981db.firebasestorage.app
-VITE_FIREBASE_MESSAGING_SENDER_ID=238386208333
-VITE_FIREBASE_APP_ID=1:238...
-VITE_FIREBASE_MEASUREMENT_ID=G-...
+Here's how to obscure your secrets and critical data:
+
+```
+VITE_FIREBASE_API_KEY=YOUR_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN=YOUR_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID=YOUR_PROJECT_ID
+VITE_FIREBASE_STORAGE_BUCKET=YOUR_STORAGE_BUCKET
+VITE_FIREBASE_MESSAGING_SENDER_ID=YOUR_MESSAGING_SENDER_ID
+VITE_FIREBASE_APP_ID=YOUR_APP_ID
+VITE_FIREBASE_MEASUREMENT_ID=YOUR_MEASUREMENT_ID
+```
 ```
 
 **Note:** The `VITE_` prefix is used by the Vite build tool. If you are using a different framework (like Create React App), the prefix might be `REACT_APP_`.
