@@ -1,0 +1,13 @@
+{
+  "name": "iZND POS & Growth Platform",
+  "description": "Unified POS architecture supporting Customer Self-Service and Waiter-Assisted workflows with centralized printing and real-time order tracking.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "Real-time order tracking",
+    "QR-based self-ordering",
+    "Centralized POS printing system",
+    "Multi-persona dashboards (Customer, Waiter, Cashier, Kitchen)"
+  ]
+}

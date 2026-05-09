@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "User": {
+      "title": "Staff User",
+      "description": "System users with specific roles and PIN access.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "pin": { "type": "string", "description": "Hashed or plain PIN for quick access" },
+        "role": { "type": "string", "enum": ["WAITER", "CASHIER", "KITCHEN", "ADMIN"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["name", "pin", "role", "status"]
+    },
+    "Table": {
+      "title": "Table",
+      "description": "Dining tables in the venue.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string" },
+        "status": { "type": "string", "enum": ["AVAILABLE", "OCCUPIED", "ORDERING", "WAITING_FOR_FOOD", "PAID_PENDING_CLEARING", "NEEDS_ATTENTION"] },
+        "capacity": { "type": "integer" },
+        "currentOrderId": { "type": "string" },
+        "lastAttentionRequest": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "status", "capacity"]
+    },
+    "Item": {
+      "title": "Menu Item",
+      "description": "Food or drink item in the menu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "categoryId": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isAvailable": { "type": "boolean" }
+      },
+      "required": ["name", "price", "categoryId", "isAvailable"]
+    },
+    "Category": {
+      "title": "Menu Category",
+      "description": "Categories for grouping menu items.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "index": { "type": "integer" }
+      },
+      "required": ["name", "index"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order containing multiple items.",
+      "type": "object",
+      "properties": {
+        "tableId": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "itemId": { "type": "string" },
+              "name": { "type": "string" },
+              "quantity": { "type": "integer" },
+              "price": { "type": "number" },
+              "notes": { "type": "string" },
+              "status": { "type": "string", "enum": ["SENT", "PREPARING", "READY", "SERVED", "VOIDED"] }
+            }
+          }
+        },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "PAID", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "enum": ["QR", "WAITER", "CASHIER"] }
+      },
+      "required": ["tableId", "items", "total", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time alerts for staff.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["HELP_REQUEST", "CASH_PAYMENT", "RECEIPT_REQUEST", "NEW_ORDER"] },
+        "tableId": { "type": "string" },
+        "tableName": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["UNREAD", "READ", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "tableId", "status", "createdAt"]
+    },
+    "PrintJob": {
+      "title": "Print Job",
+      "description": "A job for the central printing hub.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "type": { "type": "string", "enum": ["KITCHEN_SLIP", "RECEIPT"] },
+        "content": { "type": "object" },
+        "status": { "type": "string", "enum": ["PENDING", "PRINTING", "COMPLETED", "FAILED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "content", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users": { "schema": "User", "description": "Staff accounts" },
+    "/tables": { "schema": "Table", "description": "Venue tables" },
+    "/categories": { "schema": "Category", "description": "Menu categories" },
+    "/items": { "schema": "Item", "description": "Menu items" },
+    "/orders": { "schema": "Order", "description": "Active and past orders" },
+    "/notifications": { "schema": "Notification", "description": "Staff notifications" },
+    "/printJobs": { "schema": "PrintJob", "description": "Centralized print queue" }
+  }
+}
